@@ -58,6 +58,49 @@
     &_hidden {
       opacity: 0.3;
     }
+
+    // kevin: bigger invisible hit area so the 2px line is easy to right-click
+    &_cuttable {
+      cursor: pointer;
+    }
+
+    &_cuttable::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -8px;
+      bottom: -8px;
+    }
+  }
+
+  &__segment {
+    top: 50%;
+    height: 6px;
+    z-index: 3;
+    position: absolute;
+    transform: translateY(-50%);
+    background-color: var(--point-color);
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 80%);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__segment-delete {
+    z-index: 4;
+    height: 18px;
+    padding: 0 8px;
+    font-size: 11px;
+    line-height: 18px;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    background-color: #d92d20;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
   }
 
   &_timeline &__lifespan {

@@ -373,7 +373,7 @@ const _Annotation = types
     hidden: false,
     draftId: 0,
     draftSelected: false,
-    autosaveDelay: 5000,
+    autosaveDelay: 1000, // kevin: save drafts almost immediately (was 5000)
     isDraftSaving: false,
     // This flag indicates that we are accepting suggestions right now (an accepting is started and not finished yet)
     isSuggestionsAccepting: false,

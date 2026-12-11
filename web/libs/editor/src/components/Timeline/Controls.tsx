@@ -67,6 +67,7 @@ export const Controls: FC<TimelineControlsProps> = memo(
     onStepBackward,
     onPositionChange,
     onStepForward,
+    onStepForwardTimes,
     onSpeedChange,
     onToggleCollapsed,
     formatPosition,
@@ -281,6 +282,16 @@ export const Controls: FC<TimelineControlsProps> = memo(
                   >
                     <IconChevronRight />
                   </ControlButton>
+                  {onStepForwardTimes && (
+                    <ControlButton
+                      onClick={() => onStepForwardTimes(4)}
+                      disabled={endReached}
+                      tooltip="Go 4 steps forward"
+                      aria-label="Go 4 steps forward"
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 600 }}>4×</span>
+                    </ControlButton>
+                  )}
                   {settings?.stepSize && !disableFrames && (
                     <ControlButton
                       disabled={endReached}

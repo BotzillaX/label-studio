@@ -436,6 +436,21 @@ const HtxVideoView = ({ item, store }) => {
 
   const handleAction = useCallback(
     (_, action, data) => {
+      // kevin: segment actions from the keyframe line carry their own region id
+      if (data?.regionId) {
+        const region = item.findRegion(data.regionId);
+
+        if (!region) return;
+        if (action === "segment_split") {
+          if (!region.sequence.some((k) => k.frame === data.frame)) region.addKeypoint(data.frame);
+        } else if (action === "segment_delete") {
+          const start = region.sequence.find((k) => k.frame === data.frame);
+
+          if (start?.enabled) region.toggleLifespan(data.frame);
+        }
+        return;
+      }
+
       const regions = item.regs.filter((reg) => reg.selected || reg.inSelection);
 
       regions.forEach((region) => {

@@ -124,6 +124,8 @@ export interface TimelineContextValue {
   changeSetting?: (key: string, value: any) => void;
   data?: any;
   readonly?: boolean;
+  /** kevin: dispatch an action for a specific region (segment split/delete from the keyframe line) */
+  regionAction?: (e: MouseEvent, action: string, data?: any) => void;
 }
 
 export interface TimelineMinimapProps {
@@ -206,6 +208,8 @@ export interface TimelineControlsProps {
   onToggleCollapsed: (collapsed: boolean) => void;
   onStepBackward: TimelineControlsStepHandler;
   onStepForward: TimelineControlsStepHandler;
+  /** kevin: jump n normal steps forward at once */
+  onStepForwardTimes?: (times: number) => void;
   formatPosition?: TimelineProps["formatPosition"];
   onPlay?: TimelineProps["onPlay"];
   onPause?: TimelineProps["onPause"];
