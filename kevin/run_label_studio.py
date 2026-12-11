@@ -13,6 +13,10 @@ os.environ['LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK'] = 'true'
 os.environ['SENTRY_DSN'] = ''
 os.environ['FRONTEND_SENTRY_DSN'] = ''
 os.environ['COLLECT_ANALYTICS'] = 'false'
+# Local single-user tool: log in once, then stay logged in (core/settings/base.py MAX_SESSION_AGE,
+# MAX_TIME_BETWEEN_ACTIVITY; defaults 14 / 5 days). 10 years each.
+os.environ.setdefault('MAX_SESSION_AGE', str(10 * 365 * 24 * 3600))
+os.environ.setdefault('MAX_TIME_BETWEEN_ACTIVITY', str(10 * 365 * 24 * 3600))
 
 from label_studio.server import main  # noqa: E402
 
