@@ -23,3 +23,12 @@ analysing every frame itself.
 
 Research on AI video editing tools: [`../ki-video-editing/`](../ki-video-editing/).
 Label Studio itself: Apache-2.0, © HumanSignal – this folder only adds configuration and scripts.
+
+## Frontend changes (branch `kevin/frontend-1.23.2`, based on tag 1.23.2 = the pip version we run)
+- Right-click on a box's keyframe line splits it; left-click picks a segment, the red "Löschen" button deletes it.
+- "4×" button next to Step forward.
+- Drafts autosave after 1 s (was 5 s); `export_to_scenes.py` uses the newest draft if it is newer than the last submit
+  (export with the "drafts" option).
+- Build: `cd web && npx yarn@1.22.22 install --frozen-lockfile && NODE_ENV=production npx nx run labelstudio:build:production`,
+  then copy `web/dist/apps/labelstudio/.` into `<venv>/Lib/site-packages/web/dist/apps/labelstudio/` (keep `version.json`;
+  original saved as `labelstudio.orig-1.23.2`). No server restart needed, reload the page.

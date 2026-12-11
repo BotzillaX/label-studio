@@ -21,10 +21,16 @@ def main(src, dst=None):
         video = task.get('data', {}).get('video', '?')
         out.append(f"# {video}\n")
         anns = task.get('annotations') or []
-        if not anns:
+        # autosaved drafts (no Submit needed) win when they are newer than the last submit;
+        # export them with Label Studio's "drafts" serialization option so they carry 'result'
+        drafts = [d for d in (task.get('drafts') or []) if isinstance(d, dict) and d.get('result')]
+        newest = max(anns + drafts, key=lambda a: a.get('updated_at') or a.get('created_at') or '', default=None)
+        if not newest:
             out.append('(not annotated yet)\n')
             continue
-        res = anns[-1].get('result', [])
+        if newest in drafts:
+            out.append('(from autosaved draft)\n')
+        res = newest.get('result', [])
         comments = defaultdict(list)
         for r in res:
             if r.get('type') == 'textarea' and r.get('from_name') == 'kommentar':
