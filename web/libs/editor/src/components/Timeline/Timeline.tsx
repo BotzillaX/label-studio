@@ -147,7 +147,7 @@ const TimelineComponent: FC<TimelineProps> = ({
         onVolumeChange={props.onVolumeChange}
         onStepBackward={decreasePosition}
         onStepForward={increasePosition}
-        onStepForwardTimes={(times) => setInternalPosition(currentPosition + hopSize * times)}
+        onStepTimes={(times) => setInternalPosition(currentPosition + hopSize * times)}
         onRewind={(steps) => setInternalPosition(isDefined(steps) ? currentPosition - steps : 0)}
         onForward={(steps) => setInternalPosition(isDefined(steps) ? currentPosition + steps : length)}
         onPositionChange={setInternalPosition}

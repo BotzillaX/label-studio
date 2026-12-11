@@ -67,7 +67,7 @@ export const Controls: FC<TimelineControlsProps> = memo(
     onStepBackward,
     onPositionChange,
     onStepForward,
-    onStepForwardTimes,
+    onStepTimes,
     onSpeedChange,
     onToggleCollapsed,
     formatPosition,
@@ -230,6 +230,26 @@ export const Controls: FC<TimelineControlsProps> = memo(
                       {<IconPrev />}
                     </ControlButton>
                   )}
+                  {onStepTimes && (
+                    <ControlButton
+                      onClick={() => onStepTimes(-16)}
+                      disabled={startReached}
+                      tooltip="Go 16 steps backward"
+                      aria-label="Go 16 steps backward"
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 600 }}>−16×</span>
+                    </ControlButton>
+                  )}
+                  {onStepTimes && (
+                    <ControlButton
+                      onClick={() => onStepTimes(-4)}
+                      disabled={startReached}
+                      tooltip="Go 4 steps backward"
+                      aria-label="Go 4 steps backward"
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 600 }}>−4×</span>
+                    </ControlButton>
+                  )}
                   <ControlButton
                     onClick={stepHandlerWrapper(onStepBackward)}
                     hotkey={settings?.stepBackHotkey}
@@ -282,14 +302,24 @@ export const Controls: FC<TimelineControlsProps> = memo(
                   >
                     <IconChevronRight />
                   </ControlButton>
-                  {onStepForwardTimes && (
+                  {onStepTimes && (
                     <ControlButton
-                      onClick={() => onStepForwardTimes(4)}
+                      onClick={() => onStepTimes(4)}
                       disabled={endReached}
                       tooltip="Go 4 steps forward"
                       aria-label="Go 4 steps forward"
                     >
                       <span style={{ fontSize: 11, fontWeight: 600 }}>4×</span>
+                    </ControlButton>
+                  )}
+                  {onStepTimes && (
+                    <ControlButton
+                      onClick={() => onStepTimes(16)}
+                      disabled={endReached}
+                      tooltip="Go 16 steps forward"
+                      aria-label="Go 16 steps forward"
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 600 }}>16×</span>
                     </ControlButton>
                   )}
                   {settings?.stepSize && !disableFrames && (

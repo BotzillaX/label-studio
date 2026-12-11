@@ -208,8 +208,8 @@ export interface TimelineControlsProps {
   onToggleCollapsed: (collapsed: boolean) => void;
   onStepBackward: TimelineControlsStepHandler;
   onStepForward: TimelineControlsStepHandler;
-  /** kevin: jump n normal steps forward at once */
-  onStepForwardTimes?: (times: number) => void;
+  /** kevin: jump n normal steps at once (negative = backward) */
+  onStepTimes?: (times: number) => void;
   formatPosition?: TimelineProps["formatPosition"];
   onPlay?: TimelineProps["onPlay"];
   onPause?: TimelineProps["onPause"];
