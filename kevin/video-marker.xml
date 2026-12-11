@@ -1,0 +1,21 @@
+<View>
+  <Header value="Video markieren: Rechteck ziehen, vorspulen, Rechteck verschieben = neuer Keyframe (dazwischen wird gleitend gerechnet)"/>
+  <Video name="video" value="$video" framerate="60"/>
+  <Labels name="objekt" toName="video">
+    <Label value="Koerper" background="#d33"/>
+    <Label value="Glied ab" background="#a0f"/>
+    <Label value="Explosion" background="#f80"/>
+    <Label value="Fahrzeug" background="#08f"/>
+    <Label value="Spieler" background="#0a4"/>
+    <Label value="Sonstiges" background="#888"/>
+  </Labels>
+  <VideoRectangle name="box" toName="video"/>
+  <TextArea name="kommentar" toName="video" perRegion="true" editable="true" rows="2" placeholder="Kommentar zu diesem Objekt / dieser Szene (was passiert, wann ist es am besten?)"/>
+  <TimelineLabels name="szene" toName="video">
+    <Label value="Highlight" background="#0c0"/>
+    <Label value="Gore" background="#c00"/>
+    <Label value="Explosion" background="#f90"/>
+    <Label value="Unbrauchbar" background="#555"/>
+  </TimelineLabels>
+  <TextArea name="notiz" toName="video" rows="3" placeholder="Notiz zum ganzen Video (wofuer ist es gedacht?)"/>
+</View>
