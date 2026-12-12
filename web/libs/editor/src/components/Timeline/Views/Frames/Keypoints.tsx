@@ -77,6 +77,24 @@ export const Keypoints: FC<KeypointsProps> = ({ idx, region, startOffset, render
     if (!selected) setCut(null);
   }, [selected]);
 
+  // kevin: a picked segment answers the Entf key (AppStore "delete" sends kevin-segment-delete)
+  useEffect(() => {
+    if (!cut) return;
+    const mark = `${region.id}:${cut.start}`;
+
+    document.body.dataset.kevinSegment = mark;
+    const onDelete = () => {
+      setCut(null);
+      regionAction?.(null as any, "segment_delete", { regionId: region.id, frame: cut.start });
+    };
+
+    document.addEventListener("kevin-segment-delete", onDelete);
+    return () => {
+      document.removeEventListener("kevin-segment-delete", onDelete);
+      if (document.body.dataset.kevinSegment === mark) delete document.body.dataset.kevinSegment;
+    };
+  }, [cut, region.id, regionAction]);
+
   const onSplit = useCallback(
     (e: MouseEvent, frame: number) => {
       setCut(null);

@@ -110,6 +110,8 @@ const Model = types
     length: 1,
     drawingRegion: null,
     loopTimelineRegion: false,
+    // kevin: next box may start on top of other boxes (they ignore the mouse until it is drawn)
+    kevinDrawOver: false,
   }))
   .views((self) => ({
     get store() {
@@ -180,6 +182,10 @@ const Model = types
     },
   }))
   .actions((self) => ({
+    kevinSetDrawOver(on) {
+      self.kevinDrawOver = !!on;
+    },
+
     afterCreate() {
       // normalize framerate — should be string with number of frames per second
       const framerate = Number(parseValue(self.framerate, self.store.task?.dataObj));

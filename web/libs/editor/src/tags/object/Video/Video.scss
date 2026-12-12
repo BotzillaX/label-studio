@@ -50,3 +50,22 @@
     justify-content: flex-end;
   }
 }
+// kevin: button to draw a box on top of other boxes
+.video__kevin-draw-over {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.video__kevin-draw-over_on {
+  background: #e5161b;
+  border-color: #e5161b;
+}

@@ -515,6 +515,19 @@ export default types
         }
       });
 
+      // kevin: the Entf key deletes too: a segment picked on the timeline line, else the selected region(s)
+      hotkeys.addKey("delete", () => {
+        if (document.body.dataset.kevinSegment) {
+          document.dispatchEvent(new CustomEvent("kevin-segment-delete"));
+          return;
+        }
+        const c = self.annotationStore.selected;
+
+        if (c) {
+          c.deleteSelectedRegions();
+        }
+      });
+
       hotkeys.addNamed("region:cycle", () => {
         const c = self.annotationStore.selected;
 

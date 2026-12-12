@@ -118,6 +118,7 @@ const VideoRegionsPure = ({
       const fixedRegion = { x, y, width, height };
 
       item.addVideoRegion(fixedRegion);
+      item.kevinSetDrawOver?.(false);
       setNewRegion(null);
     }
   }, [isDrawing, workinAreaCoordinates, videoDimensions]);
@@ -254,9 +255,9 @@ const RegionsLayer = observer(
             reg={reg}
             item={item}
             workingArea={workinAreaCoordinates}
-            draggable={!reg.isReadOnly() && !isDrawing && !locked}
+            draggable={!reg.isReadOnly() && !isDrawing && !locked && !item.kevinDrawOver}
             selected={reg.selected || reg.inSelection}
-            listening={!reg.locked && !reg.hidden}
+            listening={!reg.locked && !reg.hidden && !item.kevinDrawOver}
             stageRef={stageRef}
             onDragMove={onDragMove}
             currentFrame={frame}

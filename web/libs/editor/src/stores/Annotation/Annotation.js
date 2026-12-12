@@ -373,7 +373,7 @@ const _Annotation = types
     hidden: false,
     draftId: 0,
     draftSelected: false,
-    autosaveDelay: 1000, // kevin: save drafts almost immediately (was 5000)
+    autosaveDelay: 300, // kevin: drafts saved almost at once (5000 -> 1000 -> 300 ms), comments are saved while typing
     isDraftSaving: false,
     // This flag indicates that we are accepting suggestions right now (an accepting is started and not finished yet)
     isSuggestionsAccepting: false,
@@ -1033,11 +1033,19 @@ const _Annotation = types
     },
 
     afterCreateResult(area, control) {
-      if (self.store.settings.selectAfterCreate) {
+      // kevin: a new video box is always selected and its comment field takes the keyboard
+      // (built-in "Select region after creating it" + the double-click focus request)
+      const kevinVideoBox = area?.type === "videorectangleregion";
+
+      if (self.store.settings.selectAfterCreate || kevinVideoBox) {
         if (!area.classification) {
           // some regions might need some actions right after creation (i.e. text)
           // and some may be already deleted (i.e. bboxes)
-          setTimeout(() => isAlive(area) && self.selectArea(area));
+          setTimeout(() => {
+            if (!isAlive(area)) return;
+            if (kevinVideoBox) area.requestPerRegionFocus?.();
+            self.selectArea(area);
+          });
         }
       } else {
         // unselect labeling tools after use, but consider "keep labels selected" settings

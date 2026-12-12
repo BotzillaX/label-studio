@@ -11,6 +11,7 @@ import { PER_REGION_MODES } from "../../../mixins/PerRegion";
 import { cn } from "../../../utils/bem";
 
 import "./TextArea.scss";
+import { KevinMention } from "./KevinMention";
 
 const { TextArea } = Input;
 
@@ -34,9 +35,18 @@ const HtxTextAreaResultLine = forwardRef(
       return stateValue;
     }, [value, collapsed, stateValue]);
 
-    const changeHandler = useCallback((e) => {
-      setStateValue(e.target.value);
-    }, []);
+    // kevin: every keystroke goes straight into the result (draft autosave picks it up), not only on blur
+    const changeHandler = useCallback(
+      (e) => {
+        const next = e.target.value;
+
+        setStateValue(next);
+        if (collapsed || readOnly) return;
+        if (validate && !validate(next)) return;
+        onChange?.(idx, next);
+      },
+      [idx, onChange, validate, collapsed, readOnly],
+    );
 
     const blurHandler = useCallback(
       (e) => {
@@ -73,7 +83,14 @@ const HtxTextAreaResultLine = forwardRef(
     return (
       <div className={cn("textarea-tag").elem("item").toClassName()} data-testid="textarea-region-item">
         {isTextarea ? (
-          <TextArea {...inputProps} ref={ref} data-testid="textarea-region-textarea" />
+          <KevinMention
+            Comp={TextArea}
+            annotation={control.annotation}
+            {...inputProps}
+            onValue={(next) => changeHandler({ target: { value: next } })}
+            ref={ref}
+            data-testid="textarea-region-textarea"
+          />
         ) : (
           <Input {...inputProps} ref={ref} data-testid="textarea-region-input" />
         )}
@@ -172,6 +189,14 @@ const HtxTextAreaRegionView = observer(({ item, area, collapsed, setCollapsed, o
   const mainInputRef = useRef();
   const firstResultInputRef = useRef();
   const lastFocusRequest = useRef(0);
+  const kevinFocusResult = useRef(false);
+
+  // kevin: after the first keystroke made the result, keep typing in its line
+  useEffect(() => {
+    if (!result || !kevinFocusResult.current) return;
+    kevinFocusResult.current = false;
+    requestAnimationFrame(() => firstResultInputRef.current?.focus({ cursor: "end" }));
+  }, [result]);
   const styles = useMemo(() => {
     return color
       ? {
@@ -207,6 +232,11 @@ const HtxTextAreaRegionView = observer(({ item, area, collapsed, setCollapsed, o
       const { value } = ev.target;
 
       item.setValue(value);
+      // kevin: save right away instead of on Enter / leaving the region
+      if (value && !result && !item.annotation.isReadOnly() && item.allowsubmit) {
+        kevinFocusResult.current = true;
+        submitValue();
+      }
     },
     onFocus: (ev) => {
       ev.stopPropagation();
@@ -280,8 +310,11 @@ const HtxTextAreaRegionView = observer(({ item, area, collapsed, setCollapsed, o
             }}
           >
             {isTextArea ? (
-              <TextArea
+              <KevinMention
+                Comp={TextArea}
+                annotation={area.annotation}
                 {...props}
+                onValue={(next) => props.onChange({ target: { value: next } })}
                 data-testid="textarea-region-input"
                 onClick={(e) => {
                   e.stopPropagation();

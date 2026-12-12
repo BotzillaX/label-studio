@@ -49,7 +49,9 @@ export const useHotkey = (hotkey?: Keyname, handler?: Keymaster.KeyHandler, scop
         attachHotkey(hotkey, handlerWrapper.current, scope);
         lastHotkey.current = hotkey;
       } else if (lastHotkey.current && !hotkey) {
-        removeHotkey(lastHotkey.current, lastScope.current);
+        // kevin: lastScope stays null, and Hotkey.removeKey's default scope only replaces undefined;
+        // null crashed removeKey (null.split) and unmounted the editor while typing with Shift
+        removeHotkey(lastHotkey.current, lastScope.current ?? undefined);
         lastHotkey.current = null;
       }
     })();

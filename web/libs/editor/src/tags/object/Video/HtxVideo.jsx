@@ -445,8 +445,14 @@ const HtxVideoView = ({ item, store }) => {
           if (!region.sequence.some((k) => k.frame === data.frame)) region.addKeypoint(data.frame);
         } else if (action === "segment_delete") {
           const start = region.sequence.find((k) => k.frame === data.frame);
+          // kevin: deleting the only visible stretch deletes the whole box
+          const othersShown = region.sequence.some((k) => k.enabled && k.frame !== data.frame);
 
-          if (start?.enabled) region.toggleLifespan(data.frame);
+          if (start?.enabled && !othersShown) {
+            region.deleteRegion();
+          } else if (start?.enabled) {
+            region.toggleLifespan(data.frame);
+          }
         }
         return;
       }
@@ -589,6 +595,21 @@ const HtxVideoView = ({ item, store }) => {
             onMouseDown={handlePan}
             onWheel={onZoomChange}
           >
+            {/* kevin: draw the next box on top of other boxes */}
+            {loaded && supportsRegions && !item.annotation?.isReadOnly() && (
+              <button
+                type="button"
+                className={cn("video").elem("kevin-draw-over").mod({ on: item.kevinDrawOver }).toClassName()}
+                title="Nächste Box darf über anderen Boxen starten (die anderen sind solange nicht anklickbar). Nochmal klicken = aus."
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  item.kevinSetDrawOver(!item.kevinDrawOver);
+                }}
+              >
+                {item.kevinDrawOver ? "Jetzt Box ziehen …" : "+ Box über Box"}
+              </button>
+            )}
             {videoSize && (
               <>
                 {loaded && supportsRegions && (
